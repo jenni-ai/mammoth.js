@@ -209,6 +209,17 @@ describe('Citation Detector', function() {
             assert.strictEqual(result.arguments, '\\l 1033');
         });
 
+        it('should keep each citation\'s switches with that citation', function() {
+            var result = citationDetector.parseCitationInstrText(' CITATION A \\p 5 \\l 1033 \\m B \\p "40, 42" \\m C ');
+
+            assert.strictEqual(result.tag, 'A');
+            assert.strictEqual(result.arguments, '\\p 5 \\l 1033');
+            assert.deepEqual(result.otherCitations, [
+                {tag: 'B', arguments: '\\p "40, 42"'},
+                {tag: 'C', arguments: ''}
+            ]);
+        });
+
         it('should return null for non-citation field', function() {
             var result = citationDetector.parseCitationInstrText(' HYPERLINK "http://example.com" ');
             
